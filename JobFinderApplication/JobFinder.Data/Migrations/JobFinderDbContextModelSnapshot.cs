@@ -105,6 +105,9 @@ namespace JobFinder.Data.Migrations
                     b.Property<bool>("ProfileCompleted")
                         .HasColumnType("bit");
 
+                    b.Property<int>("RoleId")
+                        .HasColumnType("int");
+
                     b.Property<string>("UpdatedBy")
                         .HasColumnType("nvarchar(max)");
 

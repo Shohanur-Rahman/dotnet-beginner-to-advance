@@ -15,6 +15,12 @@ namespace JobFinder.Entities.Administration.Models
         /// Gets or sets the unique identifier for the entity.
         /// </summary>
         public int Id { get; set; }
+
+        /// <summary>
+        /// Gets or sets the user role id.
+        /// </summary>
+        public int RoleId { get; set; }
+
         /// <summary>
         /// Get or set the display name of the user. 
         /// This is the name that will be shown in the UI and can be different from the username. 

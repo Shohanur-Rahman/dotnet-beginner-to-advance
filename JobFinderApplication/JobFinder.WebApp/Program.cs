@@ -1,9 +1,7 @@
-using JobFinder.Business.Todo.Implementations;
-using JobFinder.Business.Todo.Interfaces;
 using JobFinder.Data.DB;
-using JobFinder.Data.Repositories.Todo.Implmentation;
-using JobFinder.Data.Repositories.Todo.Interfaces;
+using JobFinder.Data.Configuration;
 using Microsoft.EntityFrameworkCore;
+using JobFinder.Business.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,8 +12,12 @@ builder.Services.AddDbContext<JobFinderDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
 });
 
-builder.Services.AddScoped<ITodoRepository, TodoRepository>();
-builder.Services.AddScoped<ITodoService, TodoService>();
+builder.Services.AddRepoServices().AddBusinessServices();
+
+builder.Services.AddAutoMapper(cfg =>
+{
+    //cfg.LicenseKey = "<license key here>";
+}, AppDomain.CurrentDomain.GetAssemblies());
 
 var app = builder.Build();
 
