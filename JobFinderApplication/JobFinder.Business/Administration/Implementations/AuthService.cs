@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using JobFinder.Business.Administration.Iterfaces;
+using JobFinder.Common.Constants;
 using JobFinder.Data.Repositories.Administration.Iterfaces;
 using JobFinder.Entities.Administration.DTOs.Request;
 using JobFinder.Entities.Administration.DTOs.Response;
@@ -27,7 +28,7 @@ namespace JobFinder.Business.Administration.Implementations
             var existingUser = await _userRepository.UserExistsAsync(model.Email);
 
             if (existingUser)
-                throw new InvalidOperationException("A user with this email already exists.");
+                throw new InvalidOperationException(AppMessages.EmailExists);
 
             // Create a new user entity
             var user = _mapper.Map<DbUser>(model);
@@ -35,15 +36,6 @@ namespace JobFinder.Business.Administration.Implementations
             // Save the user to the database
             var result = await _userRepository.AddUserAsync(user);
             return _mapper.Map<RegisterResponse>(result);
-
-            //return new RegisterResponse
-            //{
-            //    Id = result.Id,
-            //    RoleId = result.RoleId,
-            //    DisplayName = result.DisplayName,
-            //    UserName = result.UserName,
-            //    Email = result.Email
-            //};
         }
 
     }

@@ -16,3 +16,5 @@
 /JobFinderApplication/JobFinder.WebApi/obj
 /JobFinderApplication/JobFinder.WebApp/bin
 /JobFinderApplication/JobFinder.WebApp/obj
+/JobFinderApplication/JobFinder.Common/obj
+/JobFinderApplication/JobFinder.Common/bin/Debug/net10.0

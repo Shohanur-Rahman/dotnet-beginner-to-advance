@@ -19,7 +19,6 @@ namespace JobFinder.WebApp.Areas.Admin.Controllers
         {
 
             var todos = await _todoService.GetTodosAsync();
-
             return View(todos);
         }
 

@@ -1,5 +1,7 @@
 ﻿using JobFinder.Business.Administration.Iterfaces;
+using JobFinder.Common.Constants;
 using JobFinder.Entities.Administration.DTOs.Request;
+using JobFinder.WebApp.Utilities;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
@@ -30,25 +32,16 @@ namespace JobFinder.WebApp.Controllers
         {
             if(!ModelState.IsValid)
                 return View(model);
-
             try
             {
                 var result = await _authService.RegisterUserAsync(model);
-
-                if(result?.Id > 0)
-                {
-                    //TempData["SuccessMessage"] = "Registration successful! Please log in.";
-                    return RedirectToAction("Login", "Account");
-                }
-                else
-                {
-                    //TempData["ErrorMessage"] = "Registration failed. Please try again.";
-                    return View(model);
-                }
+                DisplayMessageHelper.GetOrSetSuccessMessage(this, AppMessages.RegistrationSuccess, true);
+                return RedirectToAction("Login", "Account");
             }
             catch (Exception ex)
             {
-
+                DisplayMessageHelper.GetOrSetErrorMessage(this, ex.Message, true);
+                _logger.LogError(ex, $"Error during registration {ex.Message}");
                 throw;
             }
         }
