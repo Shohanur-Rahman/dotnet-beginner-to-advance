@@ -1,7 +1,9 @@
-using JobFinder.Data.DB;
-using JobFinder.Data.Configuration;
-using Microsoft.EntityFrameworkCore;
 using JobFinder.Business.Configuration;
+using JobFinder.Common.Configuration;
+using JobFinder.Common.Settings;
+using JobFinder.Data.Configuration;
+using JobFinder.Data.DB;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,7 +14,11 @@ builder.Services.AddDbContext<JobFinderDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
 });
 
-builder.Services.AddRepoServices().AddBusinessServices();
+builder.Services.AddOptions<EmailSettings>()
+            .Bind(builder.Configuration.GetSection("EmailSettings"))
+            .ValidateDataAnnotations();
+
+builder.Services.AddRepoServices().AddInfrastructureServices().AddBusinessServices();
 
 builder.Services.AddAutoMapper(cfg =>
 {
