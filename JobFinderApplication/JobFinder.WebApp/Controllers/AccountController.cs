@@ -38,9 +38,18 @@ namespace JobFinder.WebApp.Controllers
             try
             {
                 var result = await _authService.RegisterUserAsync(model);
+                
                 if(result is not null)
                 {
-                    await _emailService.SendEmailAsync(model.Email, "Welcome to JobFinder", "Thank you for registering with JobFinder! We're excited to have you on board. If you have any questions or need assistance, feel free to reach out to our support team. Happy job hunting!");
+                    var templlatePath = Path.Combine(Directory.GetCurrentDirectory(), "EmailTemplates", "UserRegistrationEmailTemplate.html");
+                    var emailBody = await System.IO.File.ReadAllTextAsync(templlatePath);
+
+                    emailBody = emailBody.Replace("{{username}}", result.Email)
+                        .Replace("{{verification_link}}", "http://localhost:5039/Account/VerifyEmail?token=someToken");
+
+                    await _emailService.SendEmailAsync(model.Email, 
+                        "Welcome to JobFinder", 
+                        emailBody);
                 }
                 DisplayMessageHelper.GetOrSetSuccessMessage(this, AppMessages.RegistrationSuccess, true);
                 return RedirectToAction("Login", "Account");

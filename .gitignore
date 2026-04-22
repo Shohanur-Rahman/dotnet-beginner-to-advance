@@ -18,3 +18,5 @@
 /JobFinderApplication/JobFinder.WebApp/obj
 /JobFinderApplication/JobFinder.Common/obj
 /JobFinderApplication/JobFinder.Common/bin/Debug/net10.0
+/JobFinderApplication/JobFinder.WebApp/appsettings.json
+/.vs

@@ -7,7 +7,7 @@ using System.Net.Mail;
 
 namespace JobFinder.Common.Services.Implmentations
 {
-    public class EmailService: IEmailService
+    public class EmailService : IEmailService
     {
         private readonly EmailSettings _emailSettings;
 
@@ -28,22 +28,23 @@ namespace JobFinder.Common.Services.Implmentations
         /// <returns></returns>
         public async Task SendEmailAsync(string to, string subject, string body, IEnumerable<string>? attachments = null, IEnumerable<IFormFile>? formFiles = null)
         {
-             var smtpClient = new SmtpClient(_emailSettings.Host, _emailSettings.Port)
-             {
-                 Credentials = new NetworkCredential(_emailSettings.Username, _emailSettings.Password),
-                 EnableSsl = true,
-             };
+            var smtpClient = new SmtpClient(_emailSettings.Host, _emailSettings.Port)
+            {
+                Credentials = new NetworkCredential(_emailSettings.Username, _emailSettings.Password),
+                EnableSsl = true,
+            };
 
             var mailMessage = new MailMessage
             {
                 From = new MailAddress(_emailSettings.FromEmail),
                 Subject = subject,
                 Body = body,
+                IsBodyHtml = true
             };
 
             mailMessage.To.Add(to);
 
-            if(attachments is not null && attachments.Any())
+            if (attachments is not null && attachments.Any())
             {
                 foreach (var attachment in attachments)
                 {
@@ -51,7 +52,7 @@ namespace JobFinder.Common.Services.Implmentations
                 }
             }
 
-            if(formFiles is not null && formFiles.Any())
+            if (formFiles is not null && formFiles.Any())
             {
                 foreach (var formFile in formFiles)
                 {
@@ -63,7 +64,7 @@ namespace JobFinder.Common.Services.Implmentations
                 }
             }
 
-           smtpClient.Send(mailMessage);
+            smtpClient.Send(mailMessage);
         }
     }
 }
