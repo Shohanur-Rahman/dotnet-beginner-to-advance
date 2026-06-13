@@ -32,10 +32,15 @@ namespace JobFinder.Data.Repositories.Administration.Implementations
 
         }
 
+        public async Task<DbUser?> GetUserByEmailAsync(string email)
+        {
+            return await _context.Users.Where(u => u.Email == email).Include(u => u.Role).FirstOrDefaultAsync();
+        }
+
         public async Task<DbUser?> GetUserByIdAsync(int id)
         {
             return await _context.Users.FindAsync(id);
-        }
+        } 
 
         public async Task<DbUser> AddUserAsync(DbUser user)
         {

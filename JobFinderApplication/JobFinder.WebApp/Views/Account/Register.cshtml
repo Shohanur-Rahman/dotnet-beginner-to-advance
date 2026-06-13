@@ -17,7 +17,7 @@
                         </div>
                         <h4>New here?</h4>
                         <h6 class="font-weight-light">Signing up is easy. It only takes a few steps</h6>
-                        <form class="pt-3" asp-action="Register" asp-controller="Account" asp-area="">
+                        <form class="pt-3" asp-action="Register" asp-controller="Account" asp-area="" method="post">
 
                             <div class="form-group">
                                 <input type="email" asp-for="Email" class="form-control form-control-lg" id="exampleInputEmail1" placeholder="Email">
@@ -50,7 +50,7 @@
                                 <button type="submit" class="btn btn-block btn-gradient-primary btn-lg font-weight-medium auth-form-btn">SIGN UP</button>
                             </div>
                             <div class="text-center mt-4 font-weight-light">
-                                Already have an account? <a href="login.html" class="text-primary">Login</a>
+                                Already have an account? <a asp-action="Login" asp-controller="Account" class="text-primary">Login</a>
                             </div>
                         </form>
                     </div>

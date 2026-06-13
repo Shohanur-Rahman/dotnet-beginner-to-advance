@@ -38,5 +38,15 @@ namespace JobFinder.Business.Administration.Implementations
             return _mapper.Map<RegisterResponse>(result);
         }
 
-    }
+        public async Task<RegisterResponse> LoginUserAsync(LoginRequest model)
+        {
+            var user = await _userRepository.GetUserByEmailAsync(model.Email);
+
+            if (user == null || !BCrypt.Net.BCrypt.Verify(model.Password, user.Password))
+                throw new InvalidOperationException(AppMessages.LoginFailed);
+
+            return _mapper.Map<RegisterResponse>(user);
+
+        }
+}
 }

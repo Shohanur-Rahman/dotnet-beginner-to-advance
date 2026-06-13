@@ -13,7 +13,8 @@ namespace JobFinder.Business.Configuration
                 .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.Email.Split('@')[0]))
                 .ForMember(dest => dest.Password, opt => opt.MapFrom(src => BCrypt.Net.BCrypt.HashPassword(src.Password)));
 
-            CreateMap<DbUser, RegisterResponse>();
+            CreateMap<DbUser, RegisterResponse>()
+                .ForMember(dest => dest.Role, opt => opt.MapFrom(src => src.Role.Name));
         }
     }
 }

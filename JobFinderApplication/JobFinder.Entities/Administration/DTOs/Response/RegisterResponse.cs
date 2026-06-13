@@ -28,5 +28,11 @@
         /// Gets or sets the email address associated with the user.
         /// </summary>
         public string Email { get; set; } = default!;
+
+
+        /// <summary>
+        /// Gets or sets the role of the user.
+        /// </summary>
+        public string Role { get; set; } = default!;
     }
 }

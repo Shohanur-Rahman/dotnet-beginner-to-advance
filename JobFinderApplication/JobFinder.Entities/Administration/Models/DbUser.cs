@@ -53,5 +53,9 @@ namespace JobFinder.Entities.Administration.Models
         /// </summary>
         public bool IsLock { get; set; }
         #endregion
+
+        #region Navigation Properties
+        public DbRole Role { get; set; } = default!;
+        #endregion
     }
 }

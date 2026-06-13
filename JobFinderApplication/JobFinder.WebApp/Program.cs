@@ -3,6 +3,7 @@ using JobFinder.Common.Configuration;
 using JobFinder.Common.Settings;
 using JobFinder.Data.Configuration;
 using JobFinder.Data.DB;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,6 +18,17 @@ builder.Services.AddDbContext<JobFinderDbContext>(options =>
 builder.Services.AddOptions<EmailSettings>()
             .Bind(builder.Configuration.GetSection("EmailSettings"))
             .ValidateDataAnnotations();
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.Cookie.Name = "JobFinderApplication";
+        options.LoginPath = "/Account/Login";
+        options.LogoutPath = "/Account/Logout";
+        options.AccessDeniedPath = "/Account/AccessDenied";
+        options.ExpireTimeSpan = TimeSpan.FromDays(30);
+        options.SlidingExpiration = true;
+    });
 
 builder.Services.AddRepoServices().AddInfrastructureServices().AddBusinessServices();
 
@@ -38,6 +50,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
